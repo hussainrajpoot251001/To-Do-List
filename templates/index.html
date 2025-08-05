@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock title %}
+
+{% block body %}
+<div class="container"> 
+  <form action="/home" method="POST">
+    <div class="mb-3">
+      <h2 class="mt-4">Todo List</h2>
+      <label for="Todo" class="form-label">Title</label>
+      <input type="text" class="form-control" id="title" name="title" placeholder="Enter tasks">
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <input type="text" class="form-control" id="description" name="desc">
+    </div>
+    <button class="btn btn-outline-success" type="submit">Submit</button>
+  </form>
+</div>  
+
+<div class="container mt-4">
+  <h1>Hello, world!</h1>
+  <div>
+        <button   id="alltask" class="btn btn-outline-success" type="submit">All Task</button>
+        <button id="showCompleted" class="btn btn-outline-success" type="submit">Compelte</button>
+        <button id="UnCompelte"class="btn btn-outline-success" type="submit">UnCompelte</button>
+  </div>
+  {% if todos|length == 0 %}
+    <div class="alert alert-dark" role="alert">No Records Found</div>
+  {% else %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">Completed</th>
+          <th scope="col">S.No</th>
+          <th scope="col">Title</th>
+          <th scope="col">Description</th>
+          <th scope="col">Date</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for todo in todos %}
+<tr class="task {% if todo.completed %}completed{% else %}uncompleted{% endif %}">
+
+  <td>
+    <input type="checkbox" {% if todo.completed %}checked{% endif %} class="task-checkbox" data-sno="{{ todo.sno }}">
+  </td>
+  <th scope="row">{{ loop.index }}</th>
+  <td>{{ todo.title }}</td>
+  <td>{{ todo.desc }}</td>
+  <td>{{ todo.date }}</td>
+  <td>
+    <a href="/delete/{{ todo.sno }}" class="btn btn-outline-success">Delete</a>
+    <a href="/update/{{ todo.sno }}" class="btn btn-outline-success">Update</a>
+  </td>
+</tr>
+{% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock body %}
